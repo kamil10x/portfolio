@@ -1,0 +1,38 @@
+---
+title: "API-Key Gateway"
+shortTitle: "API-Key Gateway"
+about: "Backend · API Gateway"
+description: "Multi-instance API-key access-control, atomic Redis Lua rate-limiting, and usage-metering gateway in front of a quotes API."
+image: "/projects/api-key-gateway.png"
+stack:
+  [
+    "Python 3.11",
+    "FastAPI",
+    "PostgreSQL 15",
+    "Redis 7 (Lua + Streams + AOF)",
+    "Nginx",
+    "Docker Compose",
+    "k6",
+    "mypy",
+  ]
+github: "https://github.com/kamil10x/Api-Key-Gateway"
+live: ""
+status: "Building"
+isPublished: true
+order: 2
+---
+
+## Overview
+
+A multi-instance API-key access-control, atomic Redis Lua rate-limiting, and usage-metering gateway in front of a quotes API.
+
+## Highlights
+
+- **Redis-only hot path** — The request path touches Redis only: one read for key/org and one atomic Lua script to admit or reject.
+- **Atomic limits across instances** — Enforces a short-term token bucket and a monthly UTC quota atomically across multiple instances.
+- **Durable usage records** — PostgreSQL serves as the durable record; a background worker turns Redis Stream admissions into usage reports.
+- **Quality gates** — Strict type checking (mypy), linting (ruff), an automated test suite (pytest), and k6 load testing.
+
+## The Technology
+
+Built with Python 3.11, FastAPI, PostgreSQL 15, Redis 7 (Lua + Streams + AOF), Nginx, Docker Compose, k6, and mypy.

@@ -1,0 +1,40 @@
+---
+title: "DocuSign Master Service"
+shortTitle: "DocuSign Master Service"
+about: "Backend · ETL Pipeline"
+description: "Fault-tolerant FastAPI ETL backend that extracts DocuSign eSignature data, survives rate limits/crashes, and exports Parquet & JSON to MinIO."
+image: "/projects/docusign-master-service.png"
+stack:
+  [
+    "Python 3.13",
+    "FastAPI",
+    "PostgreSQL",
+    "SQLAlchemy",
+    "Alembic",
+    "MinIO",
+    "Docker Compose",
+    "pytest",
+  ]
+github: "https://github.com/kamil10x/docusign-master-service"
+live: ""
+status: "Completed"
+isPublished: true
+order: 1
+---
+
+## Overview
+
+A fault-tolerant FastAPI ETL backend that extracts DocuSign eSignature data, survives rate limits and crashes, and exports Parquet & JSON to MinIO.
+
+## Highlights
+
+- **JWT Grant authentication** — DocuSign JWT Grant authentication with token caching.
+- **Rate-limit aware extraction** — Paged extraction with 429 / Retry-After handling and retries with backoff and jitter.
+- **Crash-safe resume** — Checkpoint after every page so crashed scans resume without refetching or duplicating data.
+- **Operational safety nets** — Dead-letter table for failed external calls, stuck-job recovery, and queryable audit trail.
+- **Zero-downtime key rotation** — HMAC-signed API with two rotating keys for zero-downtime key rotation.
+- **Heavily tested** — 179 automated tests covering resume scenarios and full end-to-end pipeline runs.
+
+## The Technology
+
+Built with Python 3.13, FastAPI, PostgreSQL, SQLAlchemy, Alembic, MinIO, Docker Compose, and pytest.
